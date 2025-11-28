@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Anniversary Kita yg ke 4 bulan!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root{ --bg:#fffaf0; --accent:#d81b60 }
+    body{
+      margin:0; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      background:linear-gradient(180deg, #fff, var(--bg)); color:#7a0037; text-align:center; font-family:'Poppins',system-ui; padding:24px;
+    }
+    h1{ margin:4px 0 8px; font-size:42px; color:var(--accent) }
+    .tgt{ font-weight:600; color:#b2004a }
+    .count{ font-size:32px; margin:8px 0 18px }
+    pre{
+      background:#fff; padding:14px; border-radius:12px; box-shadow:0 10px 26px rgba(216,27,96,.12);
+      margin:0; width:min(520px, 92vw); overflow:auto; text-align:left; color:#b2004a
+    }
+    small{ color:#9c0d56 }
+  </style>
+</head>
+<body>
+  <h1>Happy Anniversary 💍</h1>
+  <p>Kita rayakan momen spesial ini bareng-bareng!</p>
+  <p>Menuju tanggal <span class="tgt" id="targetStr">14-10-2025</span>:</p>
+  <div class="count" id="count">-- hari -- jam -- menit -- detik</div>
+  <pre id="fx">
+(•‿•)  ✨
+</pre>
+  <small>PS: Setelah hitung mundur selesai, ada “kembang api” mini. 🎆</small>
+
+  <script>
+    // Set target anniversary (DD-MM-YYYY)
+    const target = new Date(2025, 9, 14, 0, 0, 0); // 14 Oct 2025
+    const countEl = document.getElementById('count');
+    const fx = document.getElementById('fx');
+
+    const fireFrames = [
+`             *
+      *               *
+   *       *    *
+ *   *    ✨   *     *
+   *     *   *    *   `,
+`     *         *      *
+   *     ✨   *     *
+ *    *    *     *     *
+   *        *      *    `,
+`  *    *        *
+     *     *     ✨
+ *       *    *       * `
+    ];
+
+    let i=0;
+    setInterval(()=>{
+      const now = new Date();
+      const diff = target - now;
+      if (diff <= 0){
+        countEl.textContent = 'Selamat Anniversary! 💖';
+        fx.textContent = fireFrames[i%fireFrames.length];
+        i++;
+        return;
+      }
+      const s = Math.floor(diff/1000);
+      const d = Math.floor(s/86400);
+      const h = Math.floor((s%86400)/3600);
+      const m = Math.floor((s%3600)/60);
+      const ss = s%60;
+      countEl.textContent = `${d} hari ${h} jam ${m} menit ${ss} detik`;
+      fx.textContent = fireFrames[i%fireFrames.length];
+      i++;
+    }, 1000);
+  </script>
+</body>
+</html>
